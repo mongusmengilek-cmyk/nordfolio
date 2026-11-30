@@ -15,7 +15,7 @@ export const fallbackPortfolio: PortfolioData = {
     location: 'Удалённо · работаю по всему миру',
     availability: 'Открыт для новых проектов',
     years_experience: 1,
-    projects_count: 3,
+    projects_count: 4,
     clients_count: 3,
   },
   socials: [
@@ -27,7 +27,7 @@ export const fallbackPortfolio: PortfolioData = {
       sort_order: 1,
     },
   ],
-   skills: [
+  skills: [
     { id: 1, name: 'React', category: 'Frontend', level: 75, years: '1 год', sort_order: 1 },
     { id: 2, name: 'HTML / CSS', category: 'Frontend', level: 80, years: '2 года', sort_order: 2 },
     { id: 3, name: 'JavaScript', category: 'Frontend', level: 70, years: '1 год', sort_order: 3 },
@@ -43,7 +43,7 @@ export const fallbackPortfolio: PortfolioData = {
     { id: 13, name: 'Git', category: 'Инструменты', level: 75, years: '1 год', sort_order: 13 },
   ],
   projects: [
-           {
+    {
       id: 1,
       slug: 'tuvan-reserves',
       title: 'Заповедники Республики Тыва',
@@ -51,7 +51,7 @@ export const fallbackPortfolio: PortfolioData = {
       short_description:
         'Сайт о заповедниках, городах и озёрах Республики Тыва. Собран в виде exe-файла, который открывается на любом компьютере.',
       full_description:
-        'Школьный проект, посвящённый природным достопримечательностям Тувы. Собрал информацию о заповедниках, городах и озёрах. Для удобной сдачи проекта я упаковал его в полноценный exe-файл: программа запускается на любом компьютере (Windows) без установки Python и дополнительных библиотек. Внутри — интерфейс с вкладками и текстами.',
+        'Школьный проект, посвящённый природным достопримечательностям Тувы. Собрал информацию о заповедниках, городах и озёрах. Для удобной сдачи проекта я упаковал его в полноценный exe-файл: программа запускается на любом компьютере (Windows) без установки Python и дополнительных библиотек.',
       technologies: ['Python', 'HTML', 'CSS', 'EXE', 'PyInstaller', 'Tkinter'],
       year: 2025,
       featured: true,
@@ -69,12 +69,12 @@ export const fallbackPortfolio: PortfolioData = {
       short_description:
         'Сайт салона красоты с онлайн-записью на услуги и каталогом. Клиент выбирает услугу, смотрит цены и записывается на удобное время.',
       full_description:
-        'Backend на Flask, база данных через SQLAlchemy, API для записи и вывода услуг.',
+        'Разработал backend на Flask, подключил базу данных через SQLAlchemy, реализовал API для записи и вывода услуг, сверстал интерфейс. Клиент остался доволен результатом, но не купил домен для публикации.',
       technologies: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask', 'SQLAlchemy', 'API'],
       year: 2025,
       featured: true,
       demo_url: '#',
-      repo_url: 'https://github.com/mongusmengilek-cmyk/londa.git',
+      repo_url: 'https://github.com/mongusmengilek-cmyk/londa',
       cover_variant: 'pink',
       metric: 'Первый коммерческий заказ',
       sort_order: 2,
@@ -89,16 +89,7 @@ export const fallbackPortfolio: PortfolioData = {
       full_description:
         'Full-stack проект: React и TypeScript на фронтенде, FastAPI и SQLAlchemy на бэкенде, Docker и Nginx для запуска.',
       technologies: [
-        'React',
-        'TypeScript',
-        'Vite',
-        'FastAPI',
-        'Python',
-        'SQLAlchemy',
-        'SQLite',
-        'Docker',
-        'Nginx',
-        'REST API',
+        'React', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'SQLAlchemy', 'SQLite', 'Docker', 'Nginx', 'REST API',
       ],
       year: 2025,
       featured: true,
@@ -108,7 +99,7 @@ export const fallbackPortfolio: PortfolioData = {
       metric: 'Собственный full-stack проект',
       sort_order: 3,
     },
-        {
+    {
       id: 4,
       slug: 'conecargo',
       title: 'C/ONE — логистика из Китая',
@@ -127,7 +118,6 @@ export const fallbackPortfolio: PortfolioData = {
       sort_order: 4,
     },
   ],
-
   experiences: [
     {
       id: 1,
@@ -144,7 +134,7 @@ export const fallbackPortfolio: PortfolioData = {
       sort_order: 1,
     },
   ],
-   services: [
+  services: [
     {
       id: 1,
       title: 'Разработка сайтов',
@@ -162,4 +152,5 @@ export const fallbackPortfolio: PortfolioData = {
       sort_order: 1,
     },
   ],
+  testimonials: [],
 }
