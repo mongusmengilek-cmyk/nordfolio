@@ -102,13 +102,32 @@ export const fallbackPortfolio: PortfolioData = {
       ],
       year: 2025,
       featured: true,
-      demo_url: '#',
-      repo_url: '#',
+      demo_url: 'https://nordfolio-frontend.onrender.com',
+      repo_url: 'https://github.com/mongusmengilek-cmyk/nordfolio.git',
       cover_variant: 'violet',
       metric: 'Собственный full-stack проект',
       sort_order: 3,
     },
+        {
+      id: 4,
+      slug: 'conecargo',
+      title: 'C/ONE — логистика из Китая',
+      category: 'Web',
+      short_description:
+        'Сайт логистической компании с калькулятором таможенных платежей, блогом и комплексными решениями для бизнеса.',
+      full_description:
+        'Разработал интерфейс для компании, занимающейся доставкой и таможенным оформлением грузов из Китая. Реализовал интерактивный калькулятор, структурировал информацию об услугах, маркетплейсах и сертификации.',
+      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'REST API'],
+      year: 2026,
+      featured: true,
+      demo_url: 'https://conecargo.ru',
+      repo_url: '#',
+      cover_variant: 'orange',
+      metric: 'Коммерческий проект',
+      sort_order: 4,
+    },
   ],
+
   experiences: [
     {
       id: 1,
