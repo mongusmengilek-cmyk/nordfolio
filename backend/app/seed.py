@@ -49,7 +49,7 @@ def seed_database(db: Session) -> None:
         ]
     )
 
-        skill_rows = [
+    skill_rows = [
         ("React", "Frontend", 75, "1 год"),
         ("HTML / CSS", "Frontend", 80, "2 года"),
         ("JavaScript", "Frontend", 70, "1 год"),
@@ -79,7 +79,7 @@ def seed_database(db: Session) -> None:
 
     db.add_all(
         [
-             models.Project(
+            models.Project(
                 slug="tuvan-reserves",
                 title="Заповедники Республики Тыва",
                 category="Учебный",
@@ -100,7 +100,7 @@ def seed_database(db: Session) -> None:
                 demo_url="#",
                 repo_url="#",
                 cover_variant="blue",
-                metric="", # Оценку убрали
+                metric="",
                 sort_order=1,
             ),
             models.Project(
@@ -128,7 +128,7 @@ def seed_database(db: Session) -> None:
                 year=2025,
                 featured=True,
                 demo_url="#",
-                repo_url="https://github.com/mongusmengilek-cmyk/londa.git",
+                repo_url="https://github.com/mongusmengilek-cmyk/londa",
                 cover_variant="pink",
                 metric="Первый коммерческий заказ",
                 sort_order=2,
