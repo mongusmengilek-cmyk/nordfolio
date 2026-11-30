@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowUpRight, GitBranch, MoveUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, GitBranch, ChevronLeft, ChevronRight } from 'lucide-react'
 
 import type { Project } from '../types'
 import { Reveal } from './Reveal'
@@ -9,7 +9,7 @@ interface ProjectsProps {
   projects: Project[]
 }
 
-// Универсальный компонент для слайдера
+// --- КОМПОНЕНТ СЛАЙДЕРА ---
 const ImageSlider = ({ images, category }: { images: string[], category: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -44,7 +44,6 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
         }}
       />
       
-      {/* Стрелки управления */}
       <button 
         onClick={prevSlide}
         style={{
@@ -77,12 +76,10 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
 }
 
 function ProjectVisual({ project }: { project: Project }) {
-  // 1. Слайдер для Тывы (3 фото)
   if (project.slug === 'tuvan-reserves') {
     return <ImageSlider images={['/image1.png', '/image2.png', '/image3.png']} category={project.category} />
   }
 
-  // 2. Слайдер для Лонды (5 фото)
   if (project.slug === 'londa-salon') {
     return (
       <ImageSlider 
@@ -92,7 +89,6 @@ function ProjectVisual({ project }: { project: Project }) {
     )
   }
 
-  // 3. Старая заглушка для остальных (Nordfolio)
   return (
     <div className={`project-visual project-visual--${project.cover_variant}`} aria-hidden="true">
       <div className="project-visual__noise" />
@@ -187,13 +183,9 @@ export function Projects({ projects }: ProjectsProps) {
                   ))}
                 </div>
                 
-                {/* Скрываем ссылки только для Тывы */}
-                {project.slug !== 'tuvan-reserves' && (
-                  <div className="project-card__links">
-                    <a href={project.demo_url} target="_blank" rel="noreferrer">
-                      Открыть кейс
-                      <MoveUpRight size={17} />
-                    </a>
+                {/* Ссылки: Скрываем для Тывы, для остальных показываем ТОЛЬКО GitHub (если есть ссылка) */}
+                {project.slug !== 'tuvan-reserves' && project.repo_url && project.repo_url !== '#' && (
+                  <div className="project-card__links" style={{ justifyContent: 'flex-end' }}>
                     <a
                       className="project-card__icon-link"
                       href={project.repo_url}
