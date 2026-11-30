@@ -203,18 +203,36 @@ export function Projects({ projects }: ProjectsProps) {
                   ))}
                 </div>
                 
-                {/* Ссылки: Скрываем для Тывы, для остальных показываем ТОЛЬКО GitHub (если есть) */}
-                {project.slug !== 'tuvan-reserves' && project.repo_url && project.repo_url !== '#' && (
-                  <div className="project-card__links" style={{ justifyContent: 'flex-end' }}>
-                    <a
-                      className="project-card__icon-link"
-                      href={project.repo_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Ссылка на проект ${project.title}`}
-                    >
-                      <GitBranch size={18} />
-                    </a>
+                {/* Блок с кнопками: Сайт и GitHub (скрыт только для Тывы) */}
+                {project.slug !== 'tuvan-reserves' && (project.demo_url !== '#' || project.repo_url !== '#') && (
+                  <div className="project-card__links" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    
+                    {/* Кнопка "Открыть сайт" (показывается, если есть ссылка на демо) */}
+                    {project.demo_url !== '#' ? (
+                      <a 
+                        href={project.demo_url} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="project-card__live-link"
+                        style={{ color: 'var(--primary)', fontWeight: 'bold', textDecoration: 'none', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                      >
+                        Открыть сайт
+                        <ArrowUpRight size={16} />
+                      </a>
+                    ) : <span /> }
+
+                    {/* Иконка GitHub (показывается, если есть ссылка на код) */}
+                    {project.repo_url !== '#' && (
+                      <a
+                        className="project-card__icon-link"
+                        href={project.repo_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`GitHub проекта ${project.title}`}
+                      >
+                        <GitBranch size={18} />
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
