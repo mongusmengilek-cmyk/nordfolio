@@ -31,7 +31,7 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
         height: '310px', 
         overflow: 'hidden',
         borderRadius: '18px 18px 0 0',
-        backgroundColor: '#111' // Темный фон для пустых полос
+        backgroundColor: '#111'
       }}
     >
       <div 
@@ -39,14 +39,13 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
           width: '100%',
           height: '100%',
           backgroundImage: `url(${images[currentIndex]})`,
-          backgroundSize: 'contain', // Фото влезает целиком, не обрезается
+          backgroundSize: 'contain',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
           transition: 'background-image 0.3s ease-in-out'
         }}
       />
       
-      {/* Стрелки управления */}
       <button 
         onClick={prevSlide}
         style={{
@@ -80,7 +79,6 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
 
 function ProjectVisual({ project }: { project: Project }) {
   if (project.slug === 'tuvan-reserves') {
-    // Исправлено двойное расширение у первой картинки
     return <ImageSlider images={['/image1.png.png', '/image2.png', '/image3.png']} category={project.category} />
   }
 
@@ -88,6 +86,24 @@ function ProjectVisual({ project }: { project: Project }) {
     return (
       <ImageSlider 
         images={['/londa.png', '/londa2.png', '/londa3.png', '/londa4.png', '/londa5.png']} 
+        category={project.category} 
+      />
+    )
+  }
+
+  if (project.slug === 'nordfolio') {
+    return (
+      <ImageSlider 
+        images={['/nord.png', '/nord1.png', '/nord2.png']} 
+        category={project.category} 
+      />
+    )
+  }
+
+  if (project.slug === 'conecargo') {
+    return (
+      <ImageSlider 
+        images={['/pul.png', '/pul1.png', '/pul2.png']} 
         category={project.category} 
       />
     )
@@ -187,7 +203,7 @@ export function Projects({ projects }: ProjectsProps) {
                   ))}
                 </div>
                 
-                {/* Скрываем ссылки для Тывы, для Лонды и других показываем ТОЛЬКО GitHub */}
+                {/* Ссылки: Скрываем для Тывы, для остальных показываем ТОЛЬКО GitHub (если есть) */}
                 {project.slug !== 'tuvan-reserves' && project.repo_url && project.repo_url !== '#' && (
                   <div className="project-card__links" style={{ justifyContent: 'flex-end' }}>
                     <a
@@ -195,7 +211,7 @@ export function Projects({ projects }: ProjectsProps) {
                       href={project.repo_url}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`GitHub проекта ${project.title}`}
+                      aria-label={`Ссылка на проект ${project.title}`}
                     >
                       <GitBranch size={18} />
                     </a>
