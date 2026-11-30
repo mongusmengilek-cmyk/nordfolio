@@ -10,7 +10,8 @@ interface SkillsProps {
 
 const categoryIcons: Record<string, LucideIcon> = {
   Frontend: Braces,
-  Backend: Database,
+  Backend: ServerCog,
+  'Базы данных': Database,
   'Data & DevOps': ServerCog,
   Инструменты: PenTool,
 }
