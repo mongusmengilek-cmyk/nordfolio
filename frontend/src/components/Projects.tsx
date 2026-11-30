@@ -77,7 +77,7 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
 
 function ProjectVisual({ project }: { project: Project }) {
   if (project.slug === 'tuvan-reserves') {
-    return <ImageSlider images={['/image1.png', '/image2.png', '/image3.png']} category={project.category} />
+    return <ImageSlider images={['/image1.png.png', '/image2.png', '/image3.png']} category={project.category} />
   }
 
   if (project.slug === 'londa-salon') {
