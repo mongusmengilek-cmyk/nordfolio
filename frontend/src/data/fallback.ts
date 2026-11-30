@@ -144,20 +144,22 @@ export const fallbackPortfolio: PortfolioData = {
       sort_order: 1,
     },
   ],
-  services: [
+   services: [
     {
       id: 1,
       title: 'Разработка сайтов',
       description:
-        'Делаю сайты под задачу: лендинги, визитки, простые веб-приложения с формами и записью.',
+        'Делаю современные сайты под задачу: лендинги, визитки, сложные веб-приложения с личными кабинетами и админ-панелями.',
       icon: 'app',
       features: [
+        'Frontend на React / TypeScript',
+        'Backend на Python / FastAPI / Flask',
+        'Базы данных (PostgreSQL / SQLite)',
+        'Разработка админ-панелей',
+        'Подключение REST API',
         'Вёрстка по макету или с нуля',
-        'Backend на Python / Flask',
-        'Подключение базы данных и API',
       ],
       sort_order: 1,
     },
   ],
-  testimonials: [],
 }
