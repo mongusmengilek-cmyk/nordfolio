@@ -33,7 +33,7 @@ def seed_database(db: Session) -> None:
             location="Удалённо · работаю по всему миру",
             availability="Открыт для новых проектов",
             years_experience=1,
-            projects_count=3,
+            projects_count=4,
             clients_count=3,
         )
     )
@@ -147,24 +147,39 @@ def seed_database(db: Session) -> None:
                     "как reverse proxy. Это тот самый сайт, который вы сейчас смотрите."
                 ),
                 technologies=[
-                    "React",
-                    "TypeScript",
-                    "Vite",
-                    "FastAPI",
-                    "Python",
-                    "SQLAlchemy",
-                    "SQLite",
-                    "Docker",
-                    "Nginx",
-                    "REST API",
+                    "React", "TypeScript", "Vite", "FastAPI", "Python", "SQLAlchemy", "SQLite", "Docker", "Nginx", "REST API"
                 ],
                 year=2025,
                 featured=True,
                 demo_url="#",
-                repo_url="#",
+                repo_url="https://github.com/mongusmengilek-cmyk/nordfolio.git",
                 cover_variant="violet",
                 metric="Собственный full-stack проект",
                 sort_order=3,
+            ),
+            models.Project(
+                slug="conecargo",
+                title="C/ONE — логистика из Китая",
+                category="Web",
+                short_description=(
+                    "Сайт логистической компании с калькулятором таможенных платежей, "
+                    "блогом и комплексными решениями для бизнеса."
+                ),
+                full_description=(
+                    "Разработал интерфейс для компании, занимающейся доставкой и таможенным "
+                    "оформлением грузов из Китая. Реализовал интерактивный калькулятор, "
+                    "структурировал информацию об услугах, маркетплейсах и сертификации."
+                ),
+                technologies=[
+                    "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "REST API"
+                ],
+                year=2026,
+                featured=True,
+                demo_url="https://conecargo.ru",
+                repo_url="#",
+                cover_variant="orange",
+                metric="Коммерческий проект",
+                sort_order=4,
             ),
         ]
     )
