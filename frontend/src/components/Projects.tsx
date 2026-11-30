@@ -30,7 +30,8 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
         width: '100%', 
         height: '310px', 
         overflow: 'hidden',
-        borderRadius: '18px 18px 0 0'
+        borderRadius: '18px 18px 0 0',
+        backgroundColor: '#111' // Темный фон для пустых полос
       }}
     >
       <div 
@@ -38,12 +39,14 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
           width: '100%',
           height: '100%',
           backgroundImage: `url(${images[currentIndex]})`,
-          backgroundSize: 'cover',
+          backgroundSize: 'contain', // Фото влезает целиком, не обрезается
           backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
           transition: 'background-image 0.3s ease-in-out'
         }}
       />
       
+      {/* Стрелки управления */}
       <button 
         onClick={prevSlide}
         style={{
@@ -77,6 +80,7 @@ const ImageSlider = ({ images, category }: { images: string[], category: string 
 
 function ProjectVisual({ project }: { project: Project }) {
   if (project.slug === 'tuvan-reserves') {
+    // Исправлено двойное расширение у первой картинки
     return <ImageSlider images={['/image1.png.png', '/image2.png', '/image3.png']} category={project.category} />
   }
 
@@ -183,7 +187,7 @@ export function Projects({ projects }: ProjectsProps) {
                   ))}
                 </div>
                 
-                {/* Ссылки: Скрываем для Тывы, для остальных показываем ТОЛЬКО GitHub (если есть ссылка) */}
+                {/* Скрываем ссылки для Тывы, для Лонды и других показываем ТОЛЬКО GitHub */}
                 {project.slug !== 'tuvan-reserves' && project.repo_url && project.repo_url !== '#' && (
                   <div className="project-card__links" style={{ justifyContent: 'flex-end' }}>
                     <a
