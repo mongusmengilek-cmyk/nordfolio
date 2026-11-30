@@ -49,18 +49,20 @@ def seed_database(db: Session) -> None:
         ]
     )
 
-    skill_rows = [
-        ("Python", "Backend", 75, "1 год"),
-        ("Flask", "Backend", 65, "6 месяцев"),
-        ("SQLAlchemy", "Backend", 60, "6 месяцев"),
-        ("FastAPI", "Backend", 55, "2 месяца"),
-        ("API", "Backend", 60, "6 месяцев"),
-        ("HTML / CSS", "Frontend", 70, "1 год"),
-        ("JavaScript", "Frontend", 60, "6 месяцев"),
-        ("React", "Frontend", 45, "2 месяца"),
-        ("TypeScript", "Frontend", 40, "1 месяц"),
-        ("Docker", "Data & DevOps", 50, "1 месяц"),
-        ("Git", "Инструменты", 65, "6 месяцев"),
+        skill_rows = [
+        ("React", "Frontend", 75, "1 год"),
+        ("HTML / CSS", "Frontend", 80, "2 года"),
+        ("JavaScript", "Frontend", 70, "1 год"),
+        ("TypeScript", "Frontend", 50, "6 месяцев"),
+        ("Python", "Backend", 85, "2 года"),
+        ("FastAPI", "Backend", 70, "1 год"),
+        ("Flask", "Backend", 65, "1 год"),
+        ("SQLAlchemy", "Базы данных", 75, "1 год"),
+        ("PostgreSQL", "Базы данных", 60, "6 месяцев"),
+        ("SQLite", "Базы данных", 80, "1 год"),
+        ("Админ-панель", "Инструменты", 70, "6 месяцев"),
+        ("Docker", "Инструменты", 50, "3 месяца"),
+        ("Git", "Инструменты", 75, "1 год"),
     ]
     db.add_all(
         [
