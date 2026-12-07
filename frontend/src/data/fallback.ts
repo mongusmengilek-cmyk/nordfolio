@@ -151,7 +151,7 @@ export const fallbackPortfolio: PortfolioData = {
       id: 3,
       company: 'Коммерция',
       role: 'Выход на рынок',
-      period: '2025 — сейчас',
+      period: `2025 — ${new Date().getFullYear()}`,
       description: 'Начал брать заказы. Сделал сайт для салона «Лонда». Изучаю React и Docker.',
       achievements: [
         'Выполнил первый коммерческий заказ',
