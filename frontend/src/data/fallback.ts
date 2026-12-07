@@ -1,5 +1,27 @@
 import type { PortfolioData } from '../types'
 
+// Функция для автоматического расчета времени
+function getExperienceText(startDateStr: string): string {
+  const startDate = new Date(startDateStr);
+  const now = new Date();
+  
+  let years = now.getFullYear() - startDate.getFullYear();
+  let months = now.getMonth() - startDate.getMonth();
+  
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+  
+  if (years === 0) {
+    return `${months} мес.`;
+  } else if (months === 0) {
+    return `${years} г.`;
+  } else {
+    return `${years} г. ${months} мес.`;
+  }
+}
+
 export const fallbackPortfolio: PortfolioData = {
   profile: {
     id: 1,
@@ -15,7 +37,7 @@ export const fallbackPortfolio: PortfolioData = {
     location: 'Удалённо · работаю по всему миру',
     availability: 'Открыт для новых проектов',
     years_experience: 1,
-    projects_count: 4,
+    projects_count: 3,
     clients_count: 3,
   },
   socials: [
@@ -28,19 +50,17 @@ export const fallbackPortfolio: PortfolioData = {
     },
   ],
   skills: [
-    { id: 1, name: 'React', category: 'Frontend', level: 75, years: '1 год', sort_order: 1 },
-    { id: 2, name: 'HTML / CSS', category: 'Frontend', level: 80, years: '2 года', sort_order: 2 },
-    { id: 3, name: 'JavaScript', category: 'Frontend', level: 70, years: '1 год', sort_order: 3 },
-    { id: 4, name: 'TypeScript', category: 'Frontend', level: 50, years: '6 месяцев', sort_order: 4 },
-    { id: 5, name: 'Python', category: 'Backend', level: 85, years: '2 года', sort_order: 5 },
-    { id: 6, name: 'FastAPI', category: 'Backend', level: 70, years: '1 год', sort_order: 6 },
-    { id: 7, name: 'Flask', category: 'Backend', level: 65, years: '1 год', sort_order: 7 },
-    { id: 8, name: 'SQLAlchemy', category: 'Базы данных', level: 75, years: '1 год', sort_order: 8 },
-    { id: 9, name: 'PostgreSQL', category: 'Базы данных', level: 60, years: '6 месяцев', sort_order: 9 },
-    { id: 10, name: 'SQLite', category: 'Базы данных', level: 80, years: '1 год', sort_order: 10 },
-    { id: 11, name: 'Админ-панель', category: 'Инструменты', level: 70, years: '6 месяцев', sort_order: 11 },
-    { id: 12, name: 'Docker', category: 'Инструменты', level: 50, years: '3 месяца', sort_order: 12 },
-    { id: 13, name: 'Git', category: 'Инструменты', level: 75, years: '1 год', sort_order: 13 },
+    { id: 1, name: 'Python', category: 'Backend', level: 75, years: getExperienceText('2024-01-01'), sort_order: 1 },
+    { id: 2, name: 'Flask', category: 'Backend', level: 65, years: getExperienceText('2024-06-01'), sort_order: 2 },
+    { id: 3, name: 'SQLAlchemy', category: 'Backend', level: 60, years: getExperienceText('2024-06-01'), sort_order: 3 },
+    { id: 4, name: 'FastAPI', category: 'Backend', level: 55, years: getExperienceText('2025-01-01'), sort_order: 4 },
+    { id: 5, name: 'API', category: 'Backend', level: 60, years: getExperienceText('2024-06-01'), sort_order: 5 },
+    { id: 6, name: 'HTML / CSS', category: 'Frontend', level: 70, years: getExperienceText('2024-01-01'), sort_order: 6 },
+    { id: 7, name: 'JavaScript', category: 'Frontend', level: 60, years: getExperienceText('2024-06-01'), sort_order: 7 },
+    { id: 8, name: 'React', category: 'Frontend', level: 45, years: getExperienceText('2025-01-01'), sort_order: 8 },
+    { id: 9, name: 'TypeScript', category: 'Frontend', level: 40, years: getExperienceText('2025-01-01'), sort_order: 9 },
+    { id: 10, name: 'Docker', category: 'Data & DevOps', level: 50, years: getExperienceText('2025-01-01'), sort_order: 10 },
+    { id: 11, name: 'Git', category: 'Инструменты', level: 65, years: getExperienceText('2024-06-01'), sort_order: 11 },
   ],
   projects: [
     {
@@ -51,7 +71,7 @@ export const fallbackPortfolio: PortfolioData = {
       short_description:
         'Сайт о заповедниках, городах и озёрах Республики Тыва. Собран в виде exe-файла, который открывается на любом компьютере.',
       full_description:
-        'Школьный проект, посвящённый природным достопримечательностям Тувы. Собрал информацию о заповедниках, городах и озёрах. Для удобной сдачи проекта я упаковал его в полноценный exe-файл: программа запускается на любом компьютере (Windows) без установки Python и дополнительных библиотек.',
+        'Школьный проект, посвящённый природным достопримечательностям Тувы. Собрал информацию о заповедниках, городах и озёрах. Для удобной сдачи проекта я упаковал его в полноценный exe-файл: программа запускается на любом компьютере (Windows) без установки Python и дополнительных библиотек. Внутри — интерфейс с вкладками и текстами.',
       technologies: ['Python', 'HTML', 'CSS', 'EXE', 'PyInstaller', 'Tkinter'],
       year: 2025,
       featured: true,
@@ -69,7 +89,7 @@ export const fallbackPortfolio: PortfolioData = {
       short_description:
         'Сайт салона красоты с онлайн-записью на услуги и каталогом. Клиент выбирает услугу, смотрит цены и записывается на удобное время.',
       full_description:
-        'Разработал backend на Flask, подключил базу данных через SQLAlchemy, реализовал API для записи и вывода услуг, сверстал интерфейс. Клиент остался доволен результатом, но не купил домен для публикации.',
+        'Backend на Flask, база данных через SQLAlchemy, API для записи и вывода услуг.',
       technologies: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask', 'SQLAlchemy', 'API'],
       year: 2025,
       featured: true,
@@ -89,33 +109,16 @@ export const fallbackPortfolio: PortfolioData = {
       full_description:
         'Full-stack проект: React и TypeScript на фронтенде, FastAPI и SQLAlchemy на бэкенде, Docker и Nginx для запуска.',
       technologies: [
-        'React', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'SQLAlchemy', 'SQLite', 'Docker', 'Nginx', 'REST API',
+        'React', 'TypeScript', 'Vite', 'FastAPI', 'Python', 'SQLAlchemy',
+        'SQLite', 'Docker', 'Nginx', 'REST API',
       ],
       year: 2025,
       featured: true,
-      demo_url: 'https://nordfolio-frontend.onrender.com',
-      repo_url: 'https://github.com/mongusmengilek-cmyk/nordfolio.git',
+      demo_url: '#',
+      repo_url: '#',
       cover_variant: 'violet',
       metric: 'Собственный full-stack проект',
       sort_order: 3,
-    },
-    {
-      id: 4,
-      slug: 'conecargo',
-      title: 'C/ONE — логистика из Китая',
-      category: 'Web',
-      short_description:
-        'Сайт логистической компании с калькулятором таможенных платежей, блогом и комплексными решениями для бизнеса.',
-      full_description:
-        'Разработал интерфейс для компании, занимающейся доставкой и таможенным оформлением грузов из Китая. Реализовал интерактивный калькулятор, структурировал информацию об услугах, маркетплейсах и сертификации.',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'REST API'],
-      year: 2026,
-      featured: true,
-      demo_url: 'https://conecargo.ru',
-      repo_url: '#',
-      cover_variant: 'orange',
-      metric: 'Коммерческий проект',
-      sort_order: 4,
     },
   ],
   experiences: [
@@ -139,15 +142,12 @@ export const fallbackPortfolio: PortfolioData = {
       id: 1,
       title: 'Разработка сайтов',
       description:
-        'Делаю современные сайты под задачу: лендинги, визитки, сложные веб-приложения с личными кабинетами и админ-панелями.',
+        'Делаю сайты под задачу: лендинги, визитки, простые веб-приложения с формами и записью.',
       icon: 'app',
       features: [
-        'Frontend на React / TypeScript',
-        'Backend на Python / FastAPI / Flask',
-        'Базы данных (PostgreSQL / SQLite)',
-        'Разработка админ-панелей',
-        'Подключение REST API',
         'Вёрстка по макету или с нуля',
+        'Backend на Python / Flask',
+        'Подключение базы данных и API',
       ],
       sort_order: 1,
     },
