@@ -33,7 +33,7 @@ def seed_database(db: Session) -> None:
             location="Удалённо · работаю по всему миру",
             availability="Открыт для новых проектов",
             years_experience=1,
-            projects_count=4,
+            projects_count=3,
             clients_count=3,
         )
     )
@@ -50,19 +50,17 @@ def seed_database(db: Session) -> None:
     )
 
     skill_rows = [
-        ("React", "Frontend", 75, "1 год"),
-        ("HTML / CSS", "Frontend", 80, "2 года"),
-        ("JavaScript", "Frontend", 70, "1 год"),
-        ("TypeScript", "Frontend", 50, "6 месяцев"),
-        ("Python", "Backend", 85, "2 года"),
-        ("FastAPI", "Backend", 70, "1 год"),
-        ("Flask", "Backend", 65, "1 год"),
-        ("SQLAlchemy", "Базы данных", 75, "1 год"),
-        ("PostgreSQL", "Базы данных", 60, "6 месяцев"),
-        ("SQLite", "Базы данных", 80, "1 год"),
-        ("Админ-панель", "Инструменты", 70, "6 месяцев"),
-        ("Docker", "Инструменты", 50, "3 месяца"),
-        ("Git", "Инструменты", 75, "1 год"),
+        ("Python", "Backend", 75, "1 год"),
+        ("Flask", "Backend", 65, "6 месяцев"),
+        ("SQLAlchemy", "Backend", 60, "6 месяцев"),
+        ("FastAPI", "Backend", 55, "2 месяца"),
+        ("API", "Backend", 60, "6 месяцев"),
+        ("HTML / CSS", "Frontend", 70, "1 год"),
+        ("JavaScript", "Frontend", 60, "6 месяцев"),
+        ("React", "Frontend", 45, "2 месяца"),
+        ("TypeScript", "Frontend", 40, "1 месяц"),
+        ("Docker", "Data & DevOps", 50, "1 месяц"),
+        ("Git", "Инструменты", 65, "6 месяцев"),
     ]
     db.add_all(
         [
@@ -117,13 +115,7 @@ def seed_database(db: Session) -> None:
                     "Клиент остался доволен результатом, но не купил домен для публикации."
                 ),
                 technologies=[
-                    "HTML",
-                    "CSS",
-                    "JavaScript",
-                    "Python",
-                    "Flask",
-                    "SQLAlchemy",
-                    "API",
+                    "HTML", "CSS", "JavaScript", "Python", "Flask", "SQLAlchemy", "API",
                 ],
                 year=2025,
                 featured=True,
@@ -147,39 +139,16 @@ def seed_database(db: Session) -> None:
                     "как reverse proxy. Это тот самый сайт, который вы сейчас смотрите."
                 ),
                 technologies=[
-                    "React", "TypeScript", "Vite", "FastAPI", "Python", "SQLAlchemy", "SQLite", "Docker", "Nginx", "REST API"
+                    "React", "TypeScript", "Vite", "FastAPI", "Python", "SQLAlchemy",
+                    "SQLite", "Docker", "Nginx", "REST API",
                 ],
                 year=2025,
                 featured=True,
                 demo_url="#",
-                repo_url="https://github.com/mongusmengilek-cmyk/nordfolio.git",
+                repo_url="#",
                 cover_variant="violet",
                 metric="Собственный full-stack проект",
                 sort_order=3,
-            ),
-            models.Project(
-                slug="conecargo",
-                title="C/ONE — логистика из Китая",
-                category="Web",
-                short_description=(
-                    "Сайт логистической компании с калькулятором таможенных платежей, "
-                    "блогом и комплексными решениями для бизнеса."
-                ),
-                full_description=(
-                    "Разработал интерфейс для компании, занимающейся доставкой и таможенным "
-                    "оформлением грузов из Китая. Реализовал интерактивный калькулятор, "
-                    "структурировал информацию об услугах, маркетплейсах и сертификации."
-                ),
-                technologies=[
-                    "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "REST API"
-                ],
-                year=2026,
-                featured=True,
-                demo_url="https://conecargo.ru",
-                repo_url="#",
-                cover_variant="orange",
-                metric="Коммерческий проект",
-                sort_order=4,
             ),
         ]
     )
@@ -206,22 +175,17 @@ def seed_database(db: Session) -> None:
 
     db.add_all(
         [
-                db.add_all(
-        [
             models.Service(
                 title="Разработка сайтов",
                 description=(
-                    "Делаю современные сайты под задачу: лендинги, визитки, сложные веб-приложения "
-                    "с личными кабинетами и админ-панелями."
+                    "Делаю сайты под задачу: лендинги, визитки, простые веб-приложения "
+                    "с формами и записью."
                 ),
                 icon="app",
                 features=[
-                    "Frontend на React / TypeScript",
-                    "Backend на Python / FastAPI / Flask",
-                    "Базы данных (PostgreSQL / SQLite)",
-                    "Разработка админ-панелей",
-                    "Подключение REST API",
                     "Вёрстка по макету или с нуля",
+                    "Backend на Python / Flask",
+                    "Подключение базы данных и API",
                 ],
                 sort_order=1,
             ),
