@@ -31,6 +31,17 @@ def seed_database(db: Session) -> None:
     if existing:
         return
 
+    # Автоматический подсчет стажа для заголовка (с 2024 года)
+    current_year = datetime.now().year
+    exp_years = current_year - 2024
+    
+    if exp_years == 0:
+        exp_title = "Первый год в разработке"
+    elif exp_years == 1:
+        exp_title = "Второй год в разработке"
+    else:
+        exp_title = f"{exp_years + 1} года в разработке"
+
     db.add(
         models.Profile(
             name="Монгуш Менгилек",
@@ -202,7 +213,7 @@ def seed_database(db: Session) -> None:
             models.Experience(
                 company="Коммерция",
                 role="Выход на рынок",
-                period="2025 — сейчас",
+                period=f"2025 — {current_year}",
                 description="Начал брать заказы. Сделал сайт для салона «Лонда». Изучаю React и Docker.",
                 achievements=[
                     "Выполнил первый коммерческий заказ",
