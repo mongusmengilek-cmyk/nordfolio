@@ -1,7 +1,27 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from datetime import datetime
 
 from app import models
+
+
+def get_experience_text(start_date_str: str) -> str:
+    start_date = datetime.strptime(start_date_str, "%Y-%m-%d")
+    now = datetime.now()
+    
+    years = now.year - start_date.year
+    months = now.month - start_date.month
+    
+    if months < 0:
+        years -= 1
+        months += 12
+        
+    if years == 0:
+        return f"{months} мес."
+    elif months == 0:
+        return f"{years} г."
+    else:
+        return f"{years} г. {months} мес."
 
 
 def seed_database(db: Session) -> None:
@@ -50,17 +70,17 @@ def seed_database(db: Session) -> None:
     )
 
     skill_rows = [
-        ("Python", "Backend", 75, "1 год"),
-        ("Flask", "Backend", 65, "6 месяцев"),
-        ("SQLAlchemy", "Backend", 60, "6 месяцев"),
-        ("FastAPI", "Backend", 55, "2 месяца"),
-        ("API", "Backend", 60, "6 месяцев"),
-        ("HTML / CSS", "Frontend", 70, "1 год"),
-        ("JavaScript", "Frontend", 60, "6 месяцев"),
-        ("React", "Frontend", 45, "2 месяца"),
-        ("TypeScript", "Frontend", 40, "1 месяц"),
-        ("Docker", "Data & DevOps", 50, "1 месяц"),
-        ("Git", "Инструменты", 65, "6 месяцев"),
+        ("Python", "Backend", 75, get_experience_text("2024-01-01")),
+        ("Flask", "Backend", 65, get_experience_text("2024-06-01")),
+        ("SQLAlchemy", "Backend", 60, get_experience_text("2024-06-01")),
+        ("FastAPI", "Backend", 55, get_experience_text("2025-01-01")),
+        ("API", "Backend", 60, get_experience_text("2024-06-01")),
+        ("HTML / CSS", "Frontend", 70, get_experience_text("2024-01-01")),
+        ("JavaScript", "Frontend", 60, get_experience_text("2024-06-01")),
+        ("React", "Frontend", 45, get_experience_text("2025-01-01")),
+        ("TypeScript", "Frontend", 40, get_experience_text("2025-01-01")),
+        ("Docker", "Data & DevOps", 50, get_experience_text("2025-01-01")),
+        ("Git", "Инструменты", 65, get_experience_text("2024-06-01")),
     ]
     db.add_all(
         [
