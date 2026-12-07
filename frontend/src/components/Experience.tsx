@@ -9,13 +9,22 @@ interface ExperienceProps {
 }
 
 export function Experience({ experiences }: ExperienceProps) {
+  // Автоматический расчет стажа с 2024 года
+  const startYear = 2024
+  const currentYear = new Date().getFullYear()
+  const expYears = currentYear - startYear
+  
+  let expTitle = "Первый год в разработке"
+  if (expYears === 1) expTitle = "Второй год в разработке"
+  else if (expYears > 1) expTitle = `${expYears + 1} года в разработке`
+
   return (
     <section className="section experience" id="experience">
       <div className="container experience__layout">
         <Reveal className="experience__intro">
           <SectionHeading
             eyebrow="Опыт"
-            title="Первый год в разработке"
+            title={expTitle}
             description="Учусь на реальных задачах, собираю проекты от идеи до запуска и не боюсь сложных мест."
           />
           <div className="experience__location">
