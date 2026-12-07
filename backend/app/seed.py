@@ -176,19 +176,40 @@ def seed_database(db: Session) -> None:
     db.add_all(
         [
             models.Experience(
-                company="Самообразование",
-                role="Начинающий программист",
-                period="2024 — сейчас",
-                description=(
-                    "Самостоятельно изучаю full-stack разработку: Python, Flask, HTML, CSS, "
-                    "JavaScript. Делаю первые проекты для школы и клиентов."
-                ),
+                company="Основы",
+                role="Начало пути",
+                period="2024",
+                description="Изучил базу: Python, HTML, CSS, Git. Научился верстать простые страницы.",
                 achievements=[
-                    "Сделал школьный проект о заповедниках Тывы на оценку 5",
-                    "Выполнил первый коммерческий заказ — сайт для парикмахерской",
-                    "Освоил работу с API, SQLAlchemy и Docker на личном проекте",
+                    "Написал первые скрипты на Python",
+                    "Сверстал первую веб-страницу",
+                    "Освоил работу с Git и GitHub",
                 ],
                 sort_order=1,
+            ),
+            models.Experience(
+                company="Школьный проект",
+                role="Первые реальные задачи",
+                period="2024 — 2025",
+                description="Углубился в backend (Flask, SQLAlchemy). Начал делать проекты для школы.",
+                achievements=[
+                    "Сдал школьный проект о заповедниках Тывы на оценку 5",
+                    "Упаковал проект в EXE-файл",
+                    "Изучил базы данных и работу с API",
+                ],
+                sort_order=2,
+            ),
+            models.Experience(
+                company="Коммерция",
+                role="Выход на рынок",
+                period="2025 — сейчас",
+                description="Начал брать заказы. Сделал сайт для салона «Лонда». Изучаю React и Docker.",
+                achievements=[
+                    "Выполнил первый коммерческий заказ",
+                    "Разработал full-stack портфолио (этот сайт)",
+                    "Освоил современный стек: React, TypeScript, Docker",
+                ],
+                sort_order=3,
             ),
         ]
     )
